@@ -10,6 +10,7 @@ const weightRoutes = require("./routes/weights");
 const progressRoutes = require("./routes/progress");
 const authRoutes = require("./routes/auth");
 const dataRoutes = require("./routes/data");
+const countryRoutes = require("./routes/countries");
 
 const app = express();
 
@@ -34,6 +35,7 @@ app.get("/", (req, res) => {
       forgotPassword: "POST /api/auth/forgot-password",
       resetPassword: "POST /api/auth/reset-password",
       data: "GET /api/data",
+      countries: "GET /api/countries",
     },
   });
 });
@@ -61,5 +63,6 @@ app.use("/api/weights", weightRoutes);
 app.use("/api/progress", progressRoutes);
 app.use("/api/auth", authRoutes);
 app.use("/api/data", dataRoutes);
+app.use("/api/countries", countryRoutes);
 
 module.exports = app;
