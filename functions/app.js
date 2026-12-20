@@ -9,6 +9,7 @@ const profileRoutes = require("./routes/profile");
 const weightRoutes = require("./routes/weights");
 const progressRoutes = require("./routes/progress");
 const authRoutes = require("./routes/auth");
+const dataRoutes = require("./routes/data");
 
 const app = express();
 
@@ -27,6 +28,12 @@ app.get("/", (req, res) => {
       progress: "GET /api/progress",
       signup: "POST /api/auth/signup",
       login: "POST /api/auth/login",
+      sendOtp: "POST /api/auth/send-otp",
+      resendOtp: "POST /api/auth/resend-otp",
+      verifyOtp: "POST /api/auth/verify-otp",
+      forgotPassword: "POST /api/auth/forgot-password",
+      resetPassword: "POST /api/auth/reset-password",
+      data: "GET /api/data",
     },
   });
 });
@@ -53,5 +60,6 @@ app.use("/api/profile", profileRoutes);
 app.use("/api/weights", weightRoutes);
 app.use("/api/progress", progressRoutes);
 app.use("/api/auth", authRoutes);
+app.use("/api/data", dataRoutes);
 
 module.exports = app;

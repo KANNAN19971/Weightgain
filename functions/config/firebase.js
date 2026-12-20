@@ -1,8 +1,6 @@
 const path = require("path");
 const fs = require("fs");
-const {initializeApp, cert, getApps} = require("firebase-admin/app");
-const {getFirestore} = require("firebase-admin/firestore");
-const {getAuth} = require("firebase-admin/auth");
+const admin = require("firebase-admin");
 
 /**
  * Build Firebase Admin credentials for local, Render, or Cloud Functions.
@@ -10,7 +8,8 @@ const {getAuth} = require("firebase-admin/auth");
  */
 function getCredential() {
   if (process.env.FIREBASE_SERVICE_ACCOUNT) {
-    return cert(JSON.parse(process.env.FIREBASE_SERVICE_ACCOUNT));
+    const serviceAccount = JSON.parse(process.env.FIREBASE_SERVICE_ACCOUNT);
+    return admin.credential.cert(serviceAccount);
   }
 
   if (
@@ -18,7 +17,7 @@ function getCredential() {
     process.env.FIREBASE_CLIENT_EMAIL &&
     process.env.FIREBASE_PRIVATE_KEY
   ) {
-    return cert({
+    return admin.credential.cert({
       projectId: process.env.FIREBASE_PROJECT_ID,
       clientEmail: process.env.FIREBASE_CLIENT_EMAIL,
       privateKey: process.env.FIREBASE_PRIVATE_KEY.replace(/\\n/g, "\n"),
@@ -31,24 +30,24 @@ function getCredential() {
     const resolvedPath = path.resolve(projectRoot, serviceAccountPath);
 
     if (fs.existsSync(resolvedPath)) {
-      return cert(resolvedPath);
+      return admin.credential.cert(resolvedPath);
     }
   }
 
   return null;
 }
 
-if (!getApps().length) {
+if (!admin.apps.length) {
   const credential = getCredential();
 
   if (credential) {
-    initializeApp({credential});
+    admin.initializeApp({credential});
   } else {
-    initializeApp();
+    admin.initializeApp();
   }
 }
 
-const db = getFirestore();
-const auth = getAuth();
+const db = admin.firestore();
+const auth = admin.auth();
 
-module.exports = {db, auth};
+module.exports = {admin, db, auth};
